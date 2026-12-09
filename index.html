@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário de um Claude: kit de criação e automação para reels animados</title>
+<meta name="description" content="Skills, programas e prompts para criar reels animados com IA, mais a automação de postagem e o caminho para monetizar. Pagamento por PIX, cartão ou boleto.">
+<meta property="og:title" content="Diário de um Claude">
+<meta property="og:description" content="Kit de criação de reels com IA e automação de postagem com monetização.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffd166'/><path d='M12 9l11 7-11 7z' fill='%2312162a'/></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body class="tema-diario">
+<div class="tarja" id="promo" role="timer" aria-live="off">
+  <span>80% OFF termina em</span>
+  <b id="promo-tempo">--:--:--</b>
+  <a href="#produtos">Aproveitar</a>
+</div>
+<nav>
+  <a class="logo" href="/"><svg class="logo-ico" aria-hidden="true" viewBox="50 36 300 336" xmlns="http://www.w3.org/2000/svg">
+<rect class="paginas" x="74" y="338" width="266" height="24" rx="8" fill="#F3E0C8"/>
+<g class="capa"><rect x="60" y="50" width="280" height="300" rx="22" fill="#B3261E"/><rect x="74" y="50" width="14" height="300" fill="#7A1712"/>
+<g transform="translate(200 200) scale(0.74) translate(-237.5 -217.5)"><rect x="122" y="113" width="218" height="167" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="95" y="197" width="30" height="38" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="340" y="197" width="40" height="38" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="150" y="280" width="24" height="40" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="180" y="280" width="24" height="40" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="268" y="280" width="24" height="42" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="300" y="280" width="24" height="42" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/>
+<g class="olhos"><rect x="162" y="160" width="22" height="38" fill="#1C1714"/><rect x="287" y="160" width="22" height="38" fill="#1C1714"/></g></g></g></svg><span>Diário de um Claude</span></a>
+  <a class="btn" href="#produtos">Ver produtos</a>
+</nav>
+
+<header class="hero">
+  <div class="deco" aria-hidden="true"><i class="folha" style="--x:4%;--t:0s;--r:-12deg"></i><i class="folha" style="--x:26%;--t:3s;--r:8deg"></i><i class="folha" style="--x:58%;--t:1.5s;--r:-6deg"></i><i class="folha" style="--x:84%;--t:4.2s;--r:14deg"></i></div>
+  <div class="wrap hero-grid">
+    <div class="h-top">
+      <span class="eyebrow">Uma página por dia</span>
+      <h1>Crie reels animados com IA e <em>poste no automático</em></h1>
+      <p class="lead">Você diz o nicho, o produto, o personagem e como são os vídeos. O Claude monta o projeto, os roteiros e o plano de 30 dias.</p>
+    </div>
+    <div class="h-phones">
+      <div class="mascote" aria-hidden="true"><svg viewBox="50 36 300 336" xmlns="http://www.w3.org/2000/svg">
+<rect class="paginas" x="74" y="338" width="266" height="24" rx="8" fill="#F3E0C8"/>
+<g class="capa"><rect x="60" y="50" width="280" height="300" rx="22" fill="#B3261E"/><rect x="74" y="50" width="14" height="300" fill="#7A1712"/>
+<g transform="translate(200 200) scale(0.74) translate(-237.5 -217.5)"><rect x="122" y="113" width="218" height="167" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="95" y="197" width="30" height="38" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="340" y="197" width="40" height="38" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="150" y="280" width="24" height="40" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="180" y="280" width="24" height="40" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="268" y="280" width="24" height="42" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="300" y="280" width="24" height="42" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/>
+<g class="olhos"><rect x="162" y="160" width="22" height="38" fill="#1C1714"/><rect x="287" y="160" width="22" height="38" fill="#1C1714"/></g></g></g></svg></div><div class="hud" aria-hidden="true"><span>DIA <b>01</b></span><span>A ou B?</span><span class="seta">PRÓXIMA PÁGINA ▶</span></div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone"><img src="img/receita.jpg" alt=""><div class="play"><i></i></div><div class="ui"><b></b><b></b><b></b></div><div class="bar"></div></div>
+        <div class="phone mid"><img src="img/explicador.jpg" alt=""><div class="play"><i></i></div><div class="ui"><b></b><b></b><b></b></div><div class="bar"></div></div>
+        <div class="phone"><img src="img/humor.jpg" alt=""><div class="play"><i></i></div><div class="ui"><b></b><b></b><b></b></div><div class="bar"></div></div>
+      </div>
+      <p class="aviso-ilustra">Exemplos de reels feitos com o método.</p>
+    </div>
+    <div class="h-cta">
+      <a class="btn" href="#produtos">Quero começar</a>
+      <small>PIX, cartão ou boleto · acesso imediato · <span class="dias-garantia">14</span> dias de garantia</small>
+      <ul class="pontos">
+        <li>Todas as skills e programas que uso para fazer vídeo</li>
+        <li>Prompts onde você só preenche 4 campos</li>
+        <li>Postagem automática e caminhos para monetizar</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="faixa" aria-hidden="true"><div class="trilho"><span>Uma página por dia<em>▶</em></span><span>Você decide o próximo dia<em>▶</em></span><span>A ou B?<em>▶</em></span><span>Comenta aí ▶<em>▶</em></span><span>Cada série é um volume<em>▶</em></span></div></div>
+
+<section id="produtos">
+  <div class="wrap">
+    <span class="kicker">Volume 1: escolha o seu</span>
+    <h2>Escolha o seu</h2>
+    <p class="sub">Dois produtos. Um para criar os vídeos, outro para postar e monetizar. Funcionam sozinhos ou juntos.</p>
+    <div class="cards" id="lista-produtos"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">Como a história avança</span>
+    <h2>Como funciona</h2>
+    <p class="sub">Três passos, sem precisar saber programar.</p>
+    <div class="passos">
+      <div class="passo"><span class="n"><small>Dia</small>1</span><h3>Preencha a ficha</h3><p>Nicho, produto que vai vender, personagem e como são os vídeos. Quatro campos.</p></div>
+      <div class="passo"><span class="n"><small>Dia</small>2</span><h3>O Claude produz</h3><p>Projeto, roteiros, vozes e montagem, com as skills e os prompts do kit.</p></div>
+      <div class="passo"><span class="n"><small>Dia</small>3</span><h3>Agende e monetize</h3><p>Um comando agenda o lote. O guia mostra como transformar em renda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Tipos de página</span>
+    <h2>Formatos de reel que o kit ensina</h2>
+    <p class="sub">Deslize para ver. Cada formato tem estrutura segundo a segundo.</p>
+    <div class="formatos">
+      <div class="formato"><div class="phone"><img src="img/explicador.jpg" alt="Reel explicador com rebobina"><div class="bar"></div></div><h3>Explicador</h3><p>Solução, problema, rebobina. 65 a 75 s.</p></div>
+      <div class="formato"><div class="phone"><img src="img/receita.jpg" alt="Reel de receita com mascote"><div class="bar"></div></div><h3>Receita</h3><p>Mascote na bancada. 29 a 31 s.</p></div>
+      <div class="formato"><div class="phone"><img src="img/serie.jpg" alt="Reel de série com placar"><div class="bar"></div></div><h3>Série A ou B</h3><p>O público decide o capítulo. 29 a 36 s.</p></div>
+      <div class="formato"><div class="phone"><img src="img/humor.jpg" alt="Reel de humor em 2D"><div class="bar"></div></div><h3>Humor</h3><p>Situação narrada em "você". 32 a 40 s.</p></div>
+      <div class="formato"><div class="phone"><img src="img/tutorial.jpg" alt="Reel de tutorial de ferramenta"><div class="bar"></div></div><h3>Tutorial</h3><p>Problema, ferramenta, resultado. 30 a 40 s.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">Antes de virar a página</span>
+    <h2>Para quem é</h2>
+    <p class="sub">Seja direto com você mesmo antes de comprar.</p>
+    <div class="duas">
+      <div><h3>É para você se</h3><ul><li>quer produzir reels com IA todos os dias;</li><li>tem um nicho ou um produto para divulgar;</li><li>aceita instalar programas gratuitos no computador.</li></ul></div>
+      <div><h3>Não é para você se</h3><ul><li>quer promessa de enriquecer ou viralizar;</li><li>não quer instalar nada no computador;</li><li>espera resultado sem publicar com constância.</li></ul></div>
+    </div>
+    <p class="aviso-ilustra">O material ensina um método. Alcance, seguidores e vendas dependem do seu nicho, da sua execução e das plataformas, e não são garantidos.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="garantia">
+      <div class="dias"><span class="dias-garantia">14</span><small>dias de garantia</small></div>
+      <div>
+        <h3>Teste sem risco</h3>
+        <p>Você tem <span class="dias-garantia">14</span> dias depois da compra para pedir o reembolso integral, sem precisar explicar o motivo. É só escrever para o e-mail de suporte com o e-mail usado na compra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap" style="max-width:720px">
+    <span class="kicker">Perguntas no rodapé</span>
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Preciso saber programar?</summary><p>Não. Você copia pastas, cola prompts e conversa com o Claude. Os guias mostram cada passo.</p></details>
+    <details><summary>Preciso pagar alguma ferramenta?</summary><p>Muitas ferramentas do kit são gratuitas (ffmpeg, edge-tts, VoxCPM2). O Claude e alguns serviços de imagem e vídeo têm planos próprios, que você contrata direto com cada empresa.</p></details>
+    <details><summary>Como recebo o material?</summary><p>Logo após a aprovação do pagamento, por e-mail, na área de membros da Kiwify.</p></details>
+    <details><summary>Posso usar nos meus vídeos comerciais?</summary><p>Sim, o uso é pessoal e comercial para produzir os seus vídeos. Não é permitido revender o material. As ferramentas de terceiros têm licenças próprias, explicadas no guia de licenças.</p></details>
+    <details><summary>Vocês prometem ganhar dinheiro?</summary><p>Não. Ensinamos o método e os caminhos de monetização. O resultado depende de você, do nicho e das plataformas.</p></details>
+  </div>
+</section>
+
+<footer>
+  <p class="assina"><svg class="assina-ico" aria-hidden="true" viewBox="50 36 300 336" xmlns="http://www.w3.org/2000/svg">
+<rect class="paginas" x="74" y="338" width="266" height="24" rx="8" fill="#F3E0C8"/>
+<g class="capa"><rect x="60" y="50" width="280" height="300" rx="22" fill="#B3261E"/><rect x="74" y="50" width="14" height="300" fill="#7A1712"/>
+<g transform="translate(200 200) scale(0.74) translate(-237.5 -217.5)"><rect x="122" y="113" width="218" height="167" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="95" y="197" width="30" height="38" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="340" y="197" width="40" height="38" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="150" y="280" width="24" height="40" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="180" y="280" width="24" height="40" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="268" y="280" width="24" height="42" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/><rect x="300" y="280" width="24" height="42" fill="#E8743B" stroke="#FFF4E6" stroke-width="10"/>
+<g class="olhos"><rect x="162" y="160" width="22" height="38" fill="#1C1714"/><rect x="287" y="160" width="22" height="38" fill="#1C1714"/></g></g></g></svg>Escrito página por página no Diário de um Claude.</p>
+  <p id="suporte"></p>
+  <p><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a></p>
+  <p>© <span id="ano"></span> Paulo Jundi Guibu Dubielle · Pagamento processado pela Kiwify</p>
+</footer>
+
+<div class="barra"><div>a partir de<b>R$ 27,90</b></div><a class="btn" href="#produtos">Ver produtos</a></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>

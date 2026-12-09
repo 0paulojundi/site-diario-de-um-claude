@@ -1,0 +1,101 @@
+/* ===== Animações compartilhadas (cada tema ajusta cores e formas em tema.css) ===== */
+html, body { overflow-x: clip; }
+:root { --ease: cubic-bezier(.2, .8, .2, 1); --mola: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* Entrada do topo */
+.js-anim .hero .eyebrow, .js-anim .hero .lead, .js-anim .hero .h-cta, .js-anim .hero .h-phones, .js-anim .hero .mascote { opacity: 0; translate: 0 18px; transition: opacity .7s var(--ease), translate .8s var(--ease); }
+.js-anim .hero .pal { display: inline-block; opacity: 0; translate: 0 .5em; rotate: 4deg; transition: opacity .55s var(--ease), translate .7s var(--mola), rotate .7s var(--mola); transition-delay: calc(.12s + var(--i) * .055s); }
+.pronto .hero .eyebrow { opacity: 1; translate: 0 0; transition-delay: .05s; }
+.pronto .hero .pal { opacity: 1; translate: 0 0; rotate: 0deg; }
+.pronto .hero .lead { opacity: 1; translate: 0 0; transition-delay: .55s; }
+.pronto .hero .h-phones { opacity: 1; translate: 0 0; transition-delay: .35s; }
+.pronto .hero .h-cta { opacity: 1; translate: 0 0; transition-delay: .75s; }
+.pronto .hero .mascote { opacity: 1; translate: 0 0; transition-delay: .5s; }
+
+/* Celulares flutuando e acompanhando o mouse */
+.hero .phones { transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px)); transition: transform .4s var(--ease); }
+.hero .phone { animation: flutua 6s ease-in-out infinite; }
+.hero .phone:nth-child(2) { animation-delay: -2s; }
+.hero .phone:nth-child(3) { animation-delay: -4s; }
+@keyframes flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+.phone .bar::after { animation: tocando 7s linear infinite; transform-origin: left; }
+@keyframes tocando { from { transform: scaleX(.05); } to { transform: scaleX(2.38); } }
+.phone .bar { overflow: hidden; }
+.phone .play i { animation: pulsa 2.4s ease-in-out infinite; }
+@keyframes pulsa { 0%, 100% { scale: 1; } 50% { scale: 1.12; } }
+
+/* Revelar ao rolar */
+.rv { opacity: 0; translate: 0 28px; transition: opacity .7s var(--ease), translate .8s var(--ease); transition-delay: calc(var(--d, 0) * .09s); }
+.rv.in { opacity: 1; translate: 0 0; }
+
+/* Cards: inclinam e ganham um brilho que segue o mouse */
+.card, .passo, .garantia { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s var(--ease), opacity .7s var(--ease), translate .8s var(--ease), box-shadow .3s, border-color .3s; }
+.card.mira, .passo.mira, .garantia.mira { transition: transform .08s linear, opacity .7s var(--ease), translate .8s var(--ease), box-shadow .3s, border-color .3s; }
+.card { isolation: isolate; }
+.formato .phone { transition: translate .35s var(--mola), rotate .35s var(--mola); }
+.formato:hover .phone { translate: 0 -10px; rotate: -2deg; }
+section h2::after { content: ''; display: block; margin: 12px auto 0; transform: scaleX(0); transition: transform .9s var(--ease) .25s; }
+section h2.in::after, .calmo section h2::after { transform: scaleX(1); }
+.card::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--brilho, rgba(255, 255, 255, .09)), transparent 60%); }
+.card.mira::after { opacity: 1; }
+.card .selo { z-index: 2; }
+.card.caiu .preco strong { animation: carimba .5s var(--mola); }
+@keyframes carimba { 0% { scale: 1; } 40% { scale: 1.14; } 100% { scale: 1; } }
+.preco strong { font-variant-numeric: tabular-nums; }
+.off { display: inline-block; animation: balanca 2.6s ease-in-out infinite; }
+@keyframes balanca { 0%, 100% { rotate: 0deg; } 10% { rotate: -8deg; } 20% { rotate: 6deg; } 30% { rotate: 0deg; } }
+
+/* Botão: faixa de luz passando e pulso no principal */
+.btn { position: relative; overflow: hidden; isolation: isolate; transition: transform .15s, translate .25s var(--ease), box-shadow .3s; }
+.btn::after { content: ''; position: absolute; inset: -2px; z-index: -1; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%); translate: -110% 0; animation: brilha 3.8s ease-in-out infinite; }
+.btn.ghost::after { display: none; }
+@keyframes brilha { 0%, 55% { translate: -110% 0; } 85%, 100% { translate: 110% 0; } }
+.h-cta .btn { animation: chama 2.8s ease-in-out infinite; }
+@keyframes chama { 0%, 100% { box-shadow: 0 8px 24px var(--sombra-btn, rgba(0, 0, 0, .3)); } 50% { box-shadow: 0 8px 34px var(--sombra-btn-forte, rgba(0, 0, 0, .5)), 0 0 0 6px var(--anel-btn, rgba(255, 255, 255, .06)); } }
+
+/* Faixa que corre entre as seções */
+.faixa { overflow: hidden; white-space: nowrap; padding: 14px 0; user-select: none; }
+.faixa .trilho { display: inline-flex; gap: 0; animation: corre 32s linear infinite; }
+.faixa span { display: inline-flex; align-items: center; gap: 18px; padding-right: 18px; font-weight: 700; }
+@keyframes corre { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.faixa:hover .trilho { animation-play-state: paused; }
+
+/* Etiqueta acima dos títulos */
+.kicker { display: table; margin: 0 auto 10px; font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Perguntas abrindo suave */
+details { transition: border-color .3s, background .3s; }
+details[open] p { animation: abre .45s var(--ease); }
+@keyframes abre { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; font-size: 1.4rem; line-height: 1; transition: rotate .3s var(--ease); color: var(--yellow); }
+details[open] summary::after { rotate: 45deg; }
+
+/* Barra de progresso de leitura */
+.progresso { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 40; transform-origin: left; transform: scaleX(0); background: var(--yellow); pointer-events: none; }
+
+/* Mascote do topo */
+.h-phones { position: relative; }
+.mascote { position: absolute; z-index: 4; pointer-events: none; }
+.mascote svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Estrutura comum dos temas */
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo span { color: inherit; }
+.logo-ico { width: 34px; height: 34px; flex: none; transition: rotate .4s var(--mola), scale .4s var(--mola); }
+.logo:hover .logo-ico { rotate: -8deg; scale: 1.12; }
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero > .wrap { position: relative; z-index: 1; }
+.deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.deco > * { position: absolute; }
+.passo .n { width: auto; min-width: 30px; padding: 0 10px; gap: 5px; grid-auto-flow: column; border-radius: 99px; }
+.passo .n small { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+.assina { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; color: var(--text); margin-bottom: 18px; }
+.assina-ico { width: 30px; height: 30px; }
+.passos { position: relative; }
+
+/* Movimento reduzido: tudo aparece pronto */
+.calmo *, .calmo *::before, .calmo *::after { animation: none !important; transition: none !important; }
+.calmo .rv, .calmo .hero .pal, .calmo .hero .eyebrow, .calmo .hero .lead, .calmo .hero .h-cta, .calmo .hero .h-phones, .calmo .hero .mascote { opacity: 1 !important; translate: 0 0 !important; rotate: 0deg !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

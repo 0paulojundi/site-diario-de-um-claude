@@ -1,0 +1,80 @@
+/* ===== Tema Diário de um Claude: páginas pautadas, fita adesiva, HUD do dia e carimbo vermelho ===== */
+.tema-diario { --vermelho: #B3261E; --vinho: #7A1712; --papel: #FFF4E6; --pauta: rgba(122, 23, 18, .12); --tinta: #1C1714; --brilho: rgba(179, 38, 30, .08); --sombra-btn: rgba(232, 116, 59, .35); }
+.tema-diario .hud, .tema-diario .kicker, .tema-diario .passo .n, .tema-diario .faixa, .tema-diario .tarja b { font-family: Bahnschrift, 'Arial Narrow', Inter, sans-serif; font-stretch: condensed; }
+.tema-diario .tarja { background: var(--vermelho); color: var(--papel); }
+.tema-diario .tarja b, .tema-diario .tarja a { background: var(--papel); color: var(--vermelho); }
+.tema-diario .barra { background: rgba(28, 23, 20, .96); }
+
+/* Topo: mesa escura com folhas soltas caindo */
+.tema-diario .hero { background: radial-gradient(70% 60% at 75% 25%, rgba(179, 38, 30, .32), transparent 70%), radial-gradient(50% 40% at 5% 95%, rgba(232, 116, 59, .16), transparent 70%), var(--bg); }
+.tema-diario .folha { top: -120px; left: var(--x); width: 70px; height: 92px; background: repeating-linear-gradient(var(--papel) 0 11px, rgba(122, 23, 18, .22) 11px 12px); border-left: 3px solid rgba(179, 38, 30, .5); opacity: .1; border-radius: 3px; animation: folha 16s linear infinite; animation-delay: calc(var(--t) * -1s); }
+@keyframes folha { from { transform: translateY(0) rotate(var(--r)); } to { transform: translateY(900px) rotate(calc(var(--r) + 120deg)); } }
+.tema-diario .eyebrow { background: var(--papel); color: var(--vermelho); border-radius: 3px; font-weight: 800; rotate: -1.5deg; }
+
+/* Mascote: o livro respira, o Claude da capa pisca e o HUD aparece ficha por ficha */
+.tema-diario .mascote { width: 110px; right: -10px; top: -46px; rotate: 8deg; }
+.tema-diario .mascote svg { animation: livro 4s ease-in-out infinite; }
+.tema-diario .mascote .olhos { transform-box: fill-box; transform-origin: center; animation: diario-pisca 4s infinite; }
+@keyframes livro { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -6px; rotate: -3deg; } }
+@keyframes diario-pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+.tema-diario .hud { position: absolute; z-index: 4; left: 50%; bottom: 22px; translate: -50% 0; display: flex; gap: 6px; white-space: nowrap; }
+.tema-diario .hud span { background: var(--papel); color: var(--tinta); font-weight: 700; font-size: .74rem; letter-spacing: .05em; padding: 6px 9px; border-radius: 6px; opacity: 0; translate: 0 10px; animation: ficha .5s cubic-bezier(.34, 1.56, .64, 1) forwards; }
+.tema-diario .hud span:nth-child(1) { animation-delay: 1.2s; }
+.tema-diario .hud span:nth-child(2) { animation-delay: 1.4s; background: var(--vermelho); color: var(--papel); }
+.tema-diario .hud span:nth-child(3) { animation-delay: 1.6s, 2.4s; animation-name: ficha, cutuca; animation-duration: .5s, 1.6s; animation-iteration-count: 1, infinite; }
+.tema-diario .hud b { color: var(--vermelho); }
+@keyframes ficha { to { opacity: 1; translate: 0 0; } }
+@keyframes cutuca { 0%, 100% { opacity: 1; translate: 0 0; } 50% { opacity: 1; translate: 4px 0; } }
+.tema-diario .h-phones { padding-bottom: 44px; }
+.tema-diario .phone { border-color: #4B3E37; }
+
+/* Faixa: lombada vermelha */
+.tema-diario .faixa { background: var(--vermelho); color: var(--papel); text-transform: uppercase; letter-spacing: .08em; border-block: 4px solid var(--vinho); }
+.tema-diario .faixa em { font-style: normal; color: #E8743B; }
+
+/* Títulos: etiqueta de data e sublinhado à caneta */
+.tema-diario .kicker { background: var(--papel); color: var(--vermelho); padding: 5px 12px; border-radius: 3px; rotate: -2deg; letter-spacing: .1em; }
+.tema-diario section h2::after { width: 120px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M2 6 Q30 1 60 5 T118 4' fill='none' stroke='%23B3261E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; transform-origin: left; }
+
+/* Botões */
+.tema-diario .btn { border-radius: 10px; color: var(--tinta); }
+.tema-diario .btn::before { content: ''; }
+
+/* Produtos: páginas do diário com pauta, margem vermelha e fita */
+.tema-diario .card { background: repeating-linear-gradient(transparent 0 27px, var(--pauta) 27px 28px) 0 14px, var(--papel); color: var(--tinta); border: 0; border-left: 4px solid rgba(179, 38, 30, .55); border-radius: 4px 14px 14px 4px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); padding-left: 28px; }
+.tema-diario .card.destaque { box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 3px var(--yellow); }
+.tema-diario .card::before { content: ''; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; translate: -50% 0; rotate: -3deg; background: rgba(232, 116, 59, .55); z-index: 3; }
+.tema-diario .card .resumo, .tema-diario .card .preco em, .tema-diario .card .mini, .tema-diario .card .preco s { color: #6B5A4C; }
+.tema-diario .card .num { color: var(--vermelho); }
+.tema-diario .card .num::before { content: 'Página · '; }
+.tema-diario .card .preco strong { color: var(--vermelho); }
+.tema-diario .card li::before, .tema-diario .pontos li::before { content: '▶'; font-size: .7rem; top: 4px; color: var(--vermelho); }
+.tema-diario .selo { left: auto; right: 18px; background: var(--vermelho); color: var(--papel); border-radius: 4px; rotate: 4deg; }
+.tema-diario .card.caiu .selo { animation: carimbo .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes carimbo { from { scale: 2.2; opacity: 0; rotate: -14deg; } to { scale: 1; opacity: 1; rotate: 4deg; } }
+
+/* Passos: fichas DIA 1, 2, 3 como no HUD dos vídeos */
+.tema-diario .passo { border-radius: 4px; border-left: 4px solid var(--vermelho); }
+.tema-diario .passo .n { background: var(--papel); color: var(--tinta); border-radius: 6px; font-weight: 700; }
+.tema-diario .passo .n small { color: var(--vermelho); }
+.tema-diario .passo.in .n { animation: ficha-vira .55s cubic-bezier(.2, .8, .2, 1) calc(var(--d) * .14s + .2s) both; }
+@keyframes ficha-vira { from { transform: rotateX(90deg); } to { transform: none; } }
+
+/* Para quem é: escolha A ou B */
+.tema-diario .duas > div { position: relative; border-radius: 4px; padding-top: 30px; }
+.tema-diario .duas > div::before { content: 'A'; position: absolute; top: -16px; left: 18px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--tinta); font: 800 1rem Titulo, sans-serif; }
+.tema-diario .duas > div + div::before { content: 'B'; background: var(--vermelho); color: var(--papel); }
+
+/* Garantia com carimbo */
+.tema-diario .garantia { position: relative; border-radius: 4px; }
+.tema-diario .garantia::after { content: 'GARANTIDO'; position: absolute; right: 14px; top: -14px; padding: 4px 10px; border: 3px solid var(--vermelho); color: var(--vermelho); background: var(--bg); font: 800 .8rem Titulo, sans-serif; letter-spacing: .12em; border-radius: 4px; rotate: -8deg; opacity: 0; }
+.tema-diario .garantia.in::after { animation: carimbo .5s cubic-bezier(.2, .8, .2, 1) .6s both; }
+.tema-diario details { border-radius: 4px; }
+.tema-diario details[open] { background: var(--papel); color: var(--tinta); border-color: var(--papel); }
+.tema-diario details[open] p { color: #6B5A4C; }
+.tema-diario details[open] summary::after { color: var(--vermelho); }
+.tema-diario .assina-ico { animation: livro 4s ease-in-out infinite; }
+
+@media (min-width: 760px) {
+  .tema-diario .mascote { width: 150px; right: -50px; top: -64px; }
+}

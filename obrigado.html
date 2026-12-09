@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compra confirmada: Diário de um Claude</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section><div class="wrap" style="max-width:640px;text-align:center">
+  <div style="width:84px;height:84px;border-radius:50%;background:var(--green);color:#fff;font-size:2.8rem;display:grid;place-items:center;margin:0 auto 20px">✓</div>
+  <h1 style="font-size:2.6rem">Compra confirmada!</h1>
+  <p class="lead" style="margin:0 auto 32px">Obrigado. O acesso já foi para o seu e-mail.</p>
+  <div class="passos" style="text-align:left;grid-template-columns:1fr">
+    <div class="passo"><h3>Abra o e-mail da Kiwify</h3><p>Ele chega no endereço que você usou na compra. Não achou? Olhe o spam e a aba Promoções.</p></div>
+    <div class="passo"><h3>Entre na área de membros</h3><p>Clique no botão de acesso do e-mail. Os arquivos estão em "Anexos", dentro da primeira aula.</p></div>
+    <div class="passo"><h3>Comece pelo LEIA-ME</h3><p>Cada pacote tem um arquivo LEIA-ME (ou INSTALAR, nas skills) com o primeiro passo.</p></div>
+  </div>
+  <p style="margin-top:32px;color:var(--muted)">Precisa de ajuda? <span id="suporte"></span></p>
+  <a class="btn ghost" href="/">Voltar para a loja</a>
+</div></section>
+<script src="config.js"></script>
+<script>
+  const s = (window.LOJA || {}).suporte;
+  if (s) document.getElementById('suporte').innerHTML = `Escreva para <a href="mailto:${s}">${s}</a>.`;
+</script>
+</body>
+</html>
